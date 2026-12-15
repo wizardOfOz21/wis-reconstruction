@@ -1,0 +1,3 @@
+problem16.6test.txt — полная копия исходного файла.
+Источник: https://www.algorithmsilluminated.org/datasets/problem16.6test.txt
+Получено: 2026-12-15 21:41:47 МСК
