@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1140" viewBox="0 0 1280 1140">
+<title>WIS на Word RAM</title>
+<rect x="0" y="0" width="1280" height="1140" rx="0" fill="#F2F6FA" stroke="none" stroke-width="1.5"/>
+<rect x="52" y="38" width="8" height="83" rx="4" fill="#145AB1" stroke="none" stroke-width="1.5"/>
+<text x="82" y="74" fill="#102D49" font-family="Arial, sans-serif" font-size="40" font-weight="700" text-anchor="start">WIS на Word RAM</text>
+<text x="82" y="115" fill="#49637A" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start">Синим выделены выбранные вершины. Слово — 8 бит. Числа записаны в десятичной системе.</text>
+<text x="1225" y="68" fill="#145AB1" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="end">WORD RAM   /   02</text>
+<rect x="390" y="182" width="125" height="4" rx="0" fill="#94ABBC" stroke="none" stroke-width="1.5"/>
+<circle cx="390" cy="184" r="28" fill="#FFFFFF" stroke="#145AB1" stroke-width="2"/>
+<text x="390" y="193" fill="#145AB1" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="middle">3</text>
+<text x="390" y="239" fill="#49637A" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">v₁</text>
+<rect x="515" y="182" width="125" height="4" rx="0" fill="#94ABBC" stroke="none" stroke-width="1.5"/>
+<circle cx="515" cy="184" r="28" fill="#145AB1" stroke="#145AB1" stroke-width="2"/>
+<text x="515" y="193" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="middle">7</text>
+<text x="515" y="239" fill="#49637A" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">v₂</text>
+<rect x="640" y="182" width="125" height="4" rx="0" fill="#94ABBC" stroke="none" stroke-width="1.5"/>
+<circle cx="640" cy="184" r="28" fill="#FFFFFF" stroke="#145AB1" stroke-width="2"/>
+<text x="640" y="193" fill="#145AB1" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="middle">2</text>
+<text x="640" y="239" fill="#49637A" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">v₃</text>
+<rect x="765" y="182" width="125" height="4" rx="0" fill="#94ABBC" stroke="none" stroke-width="1.5"/>
+<circle cx="765" cy="184" r="28" fill="#145AB1" stroke="#145AB1" stroke-width="2"/>
+<text x="765" y="193" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="middle">8</text>
+<text x="765" y="239" fill="#49637A" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">v₄</text>
+<circle cx="890" cy="184" r="28" fill="#FFFFFF" stroke="#145AB1" stroke-width="2"/>
+<text x="890" y="193" fill="#145AB1" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="middle">4</text>
+<text x="890" y="239" fill="#49637A" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">v₅</text>
+<rect x="52" y="260" width="1176" height="511" rx="20" fill="#FFFFFF" stroke="#D9E4EA" stroke-width="1.5"/>
+<text x="77" y="297" fill="#49637A" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">Адрес</text>
+<text x="77" y="335" fill="#49637A" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">Ячейка</text>
+<text x="77" y="394" fill="#102D49" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Вход загружен</text>
+<text x="77" y="454" fill="#102D49" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">После инициализации</text>
+<text x="77" y="514" fill="#102D49" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">После итерации i = 2</text>
+<text x="77" y="574" fill="#102D49" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">После итерации i = 3</text>
+<text x="77" y="634" fill="#102D49" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">После итерации i = 4</text>
+<text x="77" y="694" fill="#102D49" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">После итерации i = 5</text>
+<text x="343" y="297" fill="#49637A" font-family="Menlo, monospace" font-size="17" font-weight="400" text-anchor="middle">0</text>
+<text x="343" y="335" fill="#145AB1" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">n</text>
+<rect x="309" y="358" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="343" y="393" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">5</text>
+<rect x="309" y="418" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="343" y="453" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">5</text>
+<rect x="309" y="478" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="343" y="513" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">5</text>
+<rect x="309" y="538" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="343" y="573" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">5</text>
+<rect x="309" y="598" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="343" y="633" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">5</text>
+<rect x="309" y="658" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="343" y="693" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">5</text>
+<text x="418" y="297" fill="#49637A" font-family="Menlo, monospace" font-size="17" font-weight="400" text-anchor="middle">1</text>
+<text x="418" y="335" fill="#145AB1" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">w₁</text>
+<rect x="384" y="358" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="418" y="393" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">3</text>
+<rect x="384" y="418" width="68" height="53" rx="8" fill="#FFE9CC" stroke="none" stroke-width="1.5"/>
+<text x="418" y="453" fill="#A44B0C" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">3</text>
+<rect x="384" y="478" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="418" y="513" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">3</text>
+<rect x="384" y="538" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="418" y="573" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">3</text>
+<rect x="384" y="598" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="418" y="633" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">3</text>
+<rect x="384" y="658" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="418" y="693" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">3</text>
+<text x="493" y="297" fill="#49637A" font-family="Menlo, monospace" font-size="17" font-weight="400" text-anchor="middle">2</text>
+<text x="493" y="335" fill="#145AB1" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">w₂</text>
+<rect x="459" y="358" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="493" y="393" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">7</text>
+<rect x="459" y="418" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="493" y="453" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">7</text>
+<rect x="459" y="478" width="68" height="53" rx="8" fill="#FFE9CC" stroke="none" stroke-width="1.5"/>
+<text x="493" y="513" fill="#A44B0C" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">7</text>
+<rect x="459" y="538" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="493" y="573" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">7</text>
+<rect x="459" y="598" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="493" y="633" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">7</text>
+<rect x="459" y="658" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="493" y="693" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">7</text>
+<text x="568" y="297" fill="#49637A" font-family="Menlo, monospace" font-size="17" font-weight="400" text-anchor="middle">3</text>
+<text x="568" y="335" fill="#145AB1" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">w₃</text>
+<rect x="534" y="358" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="568" y="393" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">2</text>
+<rect x="534" y="418" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="568" y="453" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">2</text>
+<rect x="534" y="478" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="568" y="513" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">2</text>
+<rect x="534" y="538" width="68" height="53" rx="8" fill="#FFE9CC" stroke="none" stroke-width="1.5"/>
+<text x="568" y="573" fill="#A44B0C" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">2</text>
+<rect x="534" y="598" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="568" y="633" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">2</text>
+<rect x="534" y="658" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="568" y="693" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">2</text>
+<text x="643" y="297" fill="#49637A" font-family="Menlo, monospace" font-size="17" font-weight="400" text-anchor="middle">4</text>
+<text x="643" y="335" fill="#145AB1" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">w₄</text>
+<rect x="609" y="358" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="643" y="393" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">8</text>
+<rect x="609" y="418" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="643" y="453" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">8</text>
+<rect x="609" y="478" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="643" y="513" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">8</text>
+<rect x="609" y="538" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="643" y="573" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">8</text>
+<rect x="609" y="598" width="68" height="53" rx="8" fill="#FFE9CC" stroke="none" stroke-width="1.5"/>
+<text x="643" y="633" fill="#A44B0C" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">8</text>
+<rect x="609" y="658" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="643" y="693" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">8</text>
+<text x="718" y="297" fill="#49637A" font-family="Menlo, monospace" font-size="17" font-weight="400" text-anchor="middle">5</text>
+<text x="718" y="335" fill="#145AB1" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">w₅</text>
+<rect x="684" y="358" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="718" y="393" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">4</text>
+<rect x="684" y="418" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="718" y="453" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">4</text>
+<rect x="684" y="478" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="718" y="513" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">4</text>
+<rect x="684" y="538" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="718" y="573" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">4</text>
+<rect x="684" y="598" width="68" height="53" rx="8" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="718" y="633" fill="#145AB1" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">4</text>
+<rect x="684" y="658" width="68" height="53" rx="8" fill="#FFE9CC" stroke="none" stroke-width="1.5"/>
+<text x="718" y="693" fill="#A44B0C" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">4</text>
+<text x="793" y="297" fill="#49637A" font-family="Menlo, monospace" font-size="17" font-weight="400" text-anchor="middle">6</text>
+<text x="793" y="335" fill="#007969" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">A[0]</text>
+<rect x="759" y="358" width="68" height="53" rx="8" fill="#F2F6FA" stroke="none" stroke-width="1.5"/>
+<text x="793" y="393" fill="#798D9F" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="middle">0</text>
+<rect x="759" y="418" width="68" height="53" rx="8" fill="#007969" stroke="none" stroke-width="1.5"/>
+<text x="793" y="453" fill="#FFFFFF" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">0</text>
+<rect x="759" y="478" width="68" height="53" rx="8" fill="#FFE9CC" stroke="none" stroke-width="1.5"/>
+<text x="793" y="513" fill="#A44B0C" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">0</text>
+<rect x="759" y="538" width="68" height="53" rx="8" fill="#D9F5EB" stroke="none" stroke-width="1.5"/>
+<text x="793" y="573" fill="#007969" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">0</text>
+<rect x="759" y="598" width="68" height="53" rx="8" fill="#D9F5EB" stroke="none" stroke-width="1.5"/>
+<text x="793" y="633" fill="#007969" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">0</text>
+<rect x="759" y="658" width="68" height="53" rx="8" fill="#D9F5EB" stroke="none" stroke-width="1.5"/>
+<text x="793" y="693" fill="#007969" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">0</text>
+<text x="868" y="297" fill="#49637A" font-family="Menlo, monospace" font-size="17" font-weight="400" text-anchor="middle">7</text>
+<text x="868" y="335" fill="#007969" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">A[1]</text>
+<rect x="834" y="358" width="68" height="53" rx="8" fill="#F2F6FA" stroke="none" stroke-width="1.5"/>
+<text x="868" y="393" fill="#798D9F" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="middle">0</text>
+<rect x="834" y="418" width="68" height="53" rx="8" fill="#007969" stroke="none" stroke-width="1.5"/>
+<text x="868" y="453" fill="#FFFFFF" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">3</text>
+<rect x="834" y="478" width="68" height="53" rx="8" fill="#FFE9CC" stroke="none" stroke-width="1.5"/>
+<text x="868" y="513" fill="#A44B0C" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">3</text>
+<rect x="834" y="538" width="68" height="53" rx="8" fill="#FFE9CC" stroke="none" stroke-width="1.5"/>
+<text x="868" y="573" fill="#A44B0C" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">3</text>
+<rect x="834" y="598" width="68" height="53" rx="8" fill="#D9F5EB" stroke="none" stroke-width="1.5"/>
+<text x="868" y="633" fill="#007969" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">3</text>
+<rect x="834" y="658" width="68" height="53" rx="8" fill="#D9F5EB" stroke="none" stroke-width="1.5"/>
+<text x="868" y="693" fill="#007969" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">3</text>
+<text x="943" y="297" fill="#49637A" font-family="Menlo, monospace" font-size="17" font-weight="400" text-anchor="middle">8</text>
+<text x="943" y="335" fill="#007969" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">A[2]</text>
+<rect x="909" y="358" width="68" height="53" rx="8" fill="#F2F6FA" stroke="none" stroke-width="1.5"/>
+<text x="943" y="393" fill="#798D9F" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="middle">0</text>
+<rect x="909" y="418" width="68" height="53" rx="8" fill="#F2F6FA" stroke="none" stroke-width="1.5"/>
+<text x="943" y="453" fill="#798D9F" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="middle">0</text>
+<rect x="909" y="478" width="68" height="53" rx="8" fill="#007969" stroke="none" stroke-width="1.5"/>
+<text x="943" y="513" fill="#FFFFFF" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">7</text>
+<rect x="909" y="538" width="68" height="53" rx="8" fill="#FFE9CC" stroke="none" stroke-width="1.5"/>
+<text x="943" y="573" fill="#A44B0C" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">7</text>
+<rect x="909" y="598" width="68" height="53" rx="8" fill="#FFE9CC" stroke="none" stroke-width="1.5"/>
+<text x="943" y="633" fill="#A44B0C" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">7</text>
+<rect x="909" y="658" width="68" height="53" rx="8" fill="#D9F5EB" stroke="none" stroke-width="1.5"/>
+<text x="943" y="693" fill="#007969" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">7</text>
+<text x="1018" y="297" fill="#49637A" font-family="Menlo, monospace" font-size="17" font-weight="400" text-anchor="middle">9</text>
+<text x="1018" y="335" fill="#007969" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">A[3]</text>
+<rect x="984" y="358" width="68" height="53" rx="8" fill="#F2F6FA" stroke="none" stroke-width="1.5"/>
+<text x="1018" y="393" fill="#798D9F" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="middle">0</text>
+<rect x="984" y="418" width="68" height="53" rx="8" fill="#F2F6FA" stroke="none" stroke-width="1.5"/>
+<text x="1018" y="453" fill="#798D9F" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="middle">0</text>
+<rect x="984" y="478" width="68" height="53" rx="8" fill="#F2F6FA" stroke="none" stroke-width="1.5"/>
+<text x="1018" y="513" fill="#798D9F" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="middle">0</text>
+<rect x="984" y="538" width="68" height="53" rx="8" fill="#007969" stroke="none" stroke-width="1.5"/>
+<text x="1018" y="573" fill="#FFFFFF" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">7</text>
+<rect x="984" y="598" width="68" height="53" rx="8" fill="#FFE9CC" stroke="none" stroke-width="1.5"/>
+<text x="1018" y="633" fill="#A44B0C" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">7</text>
+<rect x="984" y="658" width="68" height="53" rx="8" fill="#FFE9CC" stroke="none" stroke-width="1.5"/>
+<text x="1018" y="693" fill="#A44B0C" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">7</text>
+<text x="1093" y="297" fill="#49637A" font-family="Menlo, monospace" font-size="17" font-weight="400" text-anchor="middle">10</text>
+<text x="1093" y="335" fill="#007969" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">A[4]</text>
+<rect x="1059" y="358" width="68" height="53" rx="8" fill="#F2F6FA" stroke="none" stroke-width="1.5"/>
+<text x="1093" y="393" fill="#798D9F" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="middle">0</text>
+<rect x="1059" y="418" width="68" height="53" rx="8" fill="#F2F6FA" stroke="none" stroke-width="1.5"/>
+<text x="1093" y="453" fill="#798D9F" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="middle">0</text>
+<rect x="1059" y="478" width="68" height="53" rx="8" fill="#F2F6FA" stroke="none" stroke-width="1.5"/>
+<text x="1093" y="513" fill="#798D9F" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="middle">0</text>
+<rect x="1059" y="538" width="68" height="53" rx="8" fill="#F2F6FA" stroke="none" stroke-width="1.5"/>
+<text x="1093" y="573" fill="#798D9F" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="middle">0</text>
+<rect x="1059" y="598" width="68" height="53" rx="8" fill="#007969" stroke="none" stroke-width="1.5"/>
+<text x="1093" y="633" fill="#FFFFFF" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">15</text>
+<rect x="1059" y="658" width="68" height="53" rx="8" fill="#FFE9CC" stroke="none" stroke-width="1.5"/>
+<text x="1093" y="693" fill="#A44B0C" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">15</text>
+<text x="1168" y="297" fill="#49637A" font-family="Menlo, monospace" font-size="17" font-weight="400" text-anchor="middle">11</text>
+<text x="1168" y="335" fill="#007969" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">A[5]</text>
+<rect x="1134" y="358" width="68" height="53" rx="8" fill="#F2F6FA" stroke="none" stroke-width="1.5"/>
+<text x="1168" y="393" fill="#798D9F" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="middle">0</text>
+<rect x="1134" y="418" width="68" height="53" rx="8" fill="#F2F6FA" stroke="none" stroke-width="1.5"/>
+<text x="1168" y="453" fill="#798D9F" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="middle">0</text>
+<rect x="1134" y="478" width="68" height="53" rx="8" fill="#F2F6FA" stroke="none" stroke-width="1.5"/>
+<text x="1168" y="513" fill="#798D9F" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="middle">0</text>
+<rect x="1134" y="538" width="68" height="53" rx="8" fill="#F2F6FA" stroke="none" stroke-width="1.5"/>
+<text x="1168" y="573" fill="#798D9F" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="middle">0</text>
+<rect x="1134" y="598" width="68" height="53" rx="8" fill="#F2F6FA" stroke="none" stroke-width="1.5"/>
+<text x="1168" y="633" fill="#798D9F" font-family="Menlo, monospace" font-size="23" font-weight="400" text-anchor="middle">0</text>
+<rect x="1134" y="658" width="68" height="53" rx="8" fill="#007969" stroke="none" stroke-width="1.5"/>
+<text x="1168" y="693" fill="#FFFFFF" font-family="Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">15</text>
+<rect x="81" y="726" width="23" height="23" rx="5" fill="#FFE9CC" stroke="none" stroke-width="1.5"/>
+<text x="115" y="745" fill="#49637A" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Чтение для расчёта</text>
+<rect x="373" y="726" width="23" height="23" rx="5" fill="#007969" stroke="none" stroke-width="1.5"/>
+<text x="407" y="745" fill="#49637A" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Запись результата</text>
+<rect x="663" y="726" width="23" height="23" rx="5" fill="#D9F5EB" stroke="none" stroke-width="1.5"/>
+<text x="697" y="745" fill="#49637A" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Сохранено ранее</text>
+<rect x="931" y="726" width="23" height="23" rx="5" fill="#F2F6FA" stroke="none" stroke-width="1.5"/>
+<text x="965" y="745" fill="#49637A" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Свободная ячейка</text>
+<rect x="52" y="793" width="1176" height="221" rx="18" fill="#102D49" stroke="none" stroke-width="1.5"/>
+<text x="81" y="836" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">Прямой проход</text>
+<text x="1195" y="836" fill="#88F0DA" font-family="Arial, sans-serif" font-size="23" font-weight="700" text-anchor="end">A[i] = max(A[i−1], A[i−2] + wᵢ)</text>
+<text x="81" y="893" fill="#88F0DA" font-family="Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start">A[2] = 7</text>
+<text x="81" y="933" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start">max(3, 0 + 7)</text>
+<text x="81" y="980" fill="#CEDDEB" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Запись по адресу 8</text>
+<text x="364" y="893" fill="#88F0DA" font-family="Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start">A[3] = 7</text>
+<text x="364" y="933" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start">max(7, 3 + 2)</text>
+<text x="364" y="980" fill="#CEDDEB" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Запись по адресу 9</text>
+<text x="647" y="893" fill="#88F0DA" font-family="Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start">A[4] = 15</text>
+<text x="647" y="933" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start">max(7, 7 + 8)</text>
+<text x="647" y="980" fill="#CEDDEB" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Запись по адресу 10</text>
+<text x="930" y="893" fill="#88F0DA" font-family="Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start">A[5] = 15</text>
+<text x="930" y="933" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start">max(15, 7 + 4)</text>
+<text x="930" y="980" fill="#CEDDEB" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Запись по адресу 11</text>
+<rect x="52" y="1035" width="1176" height="75" rx="14" fill="#D9F5EB" stroke="none" stroke-width="1.5"/>
+<text x="80" y="1082" fill="#007969" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">Восстановление</text>
+<text x="309" y="1082" fill="#102D49" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">i = 5 → пропуск   ·   i = 4 → v₄   ·   i = 2 → v₂</text>
+<text x="1196" y="1082" fill="#007969" font-family="Arial, sans-serif" font-size="23" font-weight="700" text-anchor="end">Вес  8 + 7 = 15</text>
+</svg>
