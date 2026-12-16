@@ -1,0 +1,14 @@
+Дерево вычислительной задачи — Computational Problem Tree.
+Название модели — Computational Problem Tree Model.
+
+T — вычислительная задача (computational problem).
+F — решение (solution). Для задачи принятия решения — характеристическая функция (characteristic function).
+{V} — семейство верификаторов (family of verifiers).
+V — верификатор, функция проверки (verification function).
+V₀ — тривиальный верификатор (trivial verifier).
+c — сертификат, свидетельство (certificate, witness).
+
+Дерево алгоритмов — algorithm tree.
+Уточнение — refinement.
+Ветвление — branching.
+Реализация — implementation.

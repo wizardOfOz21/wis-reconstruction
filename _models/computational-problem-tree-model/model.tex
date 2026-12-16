@@ -1,0 +1,171 @@
+% Для этой модели исходник — model.tex. Сборка: ./build.sh
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\usepackage[russian]{babel}
+\usepackage[margin=19mm,top=17mm,bottom=21mm,footskip=11mm]{geometry}
+\usepackage{amsmath,tikz}
+\definecolor{ink}{HTML}{163246}
+\definecolor{blueink}{HTML}{165985}
+\definecolor{pine}{HTML}{126951}
+\definecolor{muted}{HTML}{526B7A}
+\definecolor{edge}{HTML}{92A9B6}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\setlength\emergencystretch{2em}
+\newread\metadata
+\openin\metadata=version.txt
+\read\metadata to \modelversion
+\read\metadata to \modeldate
+\closein\metadata
+\newcommand{\heading}[1]{\par{\fontsize{21}{25}\selectfont\bfseries #1\par}\smallskip}
+\newcommand{\subhead}[1]{\par\medskip{\color{pine}\large\bfseries #1\par}}
+\newcommand{\term}[1]{\textcolor{blueink}{\textbf{#1}}}
+\newcommand{\familyV}{\{V\}}
+\makeatletter
+\def\@oddfoot{\small\color{muted}Computational Problem Tree Model\quad\modelversion\hfill\modeldate\quad\textbf{\thepage}}
+\makeatother
+\tikzset{block/.style={draw,rounded corners=2mm,align=center,inner sep=2mm},
+  sol/.style={block,draw=blueink,fill=blueink!6,text=blueink},
+  ver/.style={block,draw=pine,fill=pine!6,text=pine}}
+\begin{document}
+\color{ink}
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=-1mm,thick,font=\small,
+  main/.style={sol,minimum width=30mm,minimum height=12mm},
+  leaf/.style={main,fill=blueink,text=white,font=\small\bfseries},
+  branch/.style={blueink,line width=1pt}]
+\node[block,fill=ink,text=white,draw=ink,minimum width=58mm] (t) at (84,0)
+  {\Large\bfseries T\\[2pt]\footnotesize Вычислительная задача};
+\node[sol,minimum width=48mm] (f) at (44,33)
+  {\Large\bfseries F\\[2pt]\footnotesize\color{muted}Решение};
+\node[ver,minimum width=48mm] (vs) at (134,33)
+  {\Large\(\familyV\)\\[2pt]\footnotesize\color{muted}Верификаторы};
+\draw[edge] (t.south) -- (84,16) -| (f.north) (84,16) -| (vs.north);
+\draw[->,pine,dashed] (vs.west) -- (f.east);
+
+% Семейство функций проверки
+\foreach \i/\x in {1/115,2/153}{
+  \node[ver,minimum width=22mm] (v\i) at (\x,62) {\large \(V_{\i}\)};
+  \draw[pine] (134,49) -| (v\i.north);
+  \node[ver,minimum width=30mm,minimum height=12mm] (av\i) at (\x,82) {\large \(A_{\i}\)};
+  \draw[pine] (v\i.south) -- (av\i.north) (av\i.south) -- (\x,93);
+  \foreach \y in {96,99,102}{
+    \fill[pine] (\x,\y) circle (.6mm);
+  }
+}
+\draw[pine] (vs.south) -- (134,49);
+\node[pine] at (134,62) {\(\dots\)};
+
+\node[main] (a) at (44,54) {\large \(A\)};
+\draw[branch] (f.south) -- (a.north) (a.south) -- (44,65);
+\foreach \y in {70,74,78}{
+  \fill[blueink] (44,\y) circle (.65mm);
+}
+% Модели вычислений
+\tikzset{platform/.style={main,minimum width=38mm,minimum height=18mm,font=\scriptsize}}
+\node[platform] (fa) at (19,130) {\small\textbf{FA}\\[2pt]Конечный автомат};
+\node[platform] (tm) at (62,130) {\small\textbf{TM}\\[2pt]Машина Тьюринга};
+\node[platform] (lc) at (105,130) {\small\textbf{\(\lambda\)-calculus}\\[2pt]Лямбда-исчисление};
+\node[platform] (ram) at (148,130) {\small\textbf{RAM}\\[2pt]Машина с произвольным\\доступом};
+\draw[branch] (44,83) -- (44,111) (19,111) -- (148,111);
+\foreach \id in {fa,tm,lc,ram}{
+  \draw[branch] (\id.north) -- (\id.north |- 0,111);
+}
+\foreach \parentnode/\x/\det/\nondet in {fa/19/DFA/NFA,tm/62/DTM/NTM}{
+  \node[sol,minimum width=18mm,minimum height=11mm] (\det) at (\x-10.5,161) {\textbf{\det}};
+  \node[sol,minimum width=18mm,minimum height=11mm] (\nondet) at (\x+10.5,161) {\textbf{\nondet}};
+  \draw[branch] (\parentnode.south) -- (\x,148) -| (\det.north) (\x,148) -| (\nondet.north);
+}
+\foreach \machine/\x/\mid in {DTM/51.5/28,NTM/72.5/86}{
+  \draw[branch] (\machine.south) -- (\x,177) -| (\mid,187);
+}
+\foreach \symbol/\idx/\mid/\offset/\cost in {
+  D/1/28/-18/n,D/2/28/0/n^2,D/3/28/18/2^n,
+  N/1/86/-18/n\log n,N/2/86/0/n^3,N/3/86/18/3^n}{
+  \node[sol,minimum width=16mm,minimum height=17mm,inner sep=.6mm] (\symbol\idx)
+    at (\mid+\offset,201) {\large \(\symbol_{\idx}\)\\[2pt]\footnotesize \(\Theta(\cost)\)};
+  \draw[branch] (\mid,187) -| (\symbol\idx.north);
+}
+% Условный переход от модели анализа к реализации
+\node[main,minimum width=39mm] (cpp) at (148,174) {\textbf{C++}\\[2pt]\scriptsize Абстрактная машина};
+\draw[branch] (ram.south) -- (148,146);
+\foreach \y in {150,154,158}{
+  \fill[blueink] (148,\y) circle (.6mm);
+}
+\draw[branch] (148,162) -- (cpp.north);
+\foreach \compiler/\x in {Clang/129,GCC/157}{
+  \node[leaf,minimum width=22mm] (\compiler) at (\x,201) {\compiler};
+  \draw[branch] (cpp.south) -- (148,188) -| (\compiler.north);
+  \draw[branch] (\compiler.south) -- (\x,212);
+  \foreach \y in {216,219,222}{
+    \fill[blueink] (\x,\y) circle (.6mm);
+  }
+}
+\end{tikzpicture}
+\end{center}
+\vspace*{\fill}
+\newpage
+\heading{Дерево вычислительной задачи}
+В корне модели находится задача \(T\). Вид задачи определяет, какие функции описывают её решение и проверку. Каждая функция задаёт корень своего дерева алгоритмов. По свойствам этих деревьев можно судить о сложности задачи.
+
+\subhead{Задача принятия решения}
+На первой странице показан частный случай ветвления под \(T\). Для задачи принятия решения на множестве входов \(X\) есть единственная характеристическая функция \(F\) и семейство верификаторов \(\familyV\). У поисковой задачи, например, допустимых функций решения может быть несколько.
+
+\term{Решение.} Характеристическая функция \(F\colon X\to\{0,1\}\) принимает значение 1 для ответа «да» и 0 для ответа «нет».
+
+\term{Верификация.} Зафиксируем непустое множество сертификатов \(C\). В семейство \(\familyV\) входят все функции \(V\colon X\times C\to\{0,1\}\), для которых при каждом \(x\in X\) выполняется условие
+\[
+ F(x)=1 \quad\Longleftrightarrow\quad \exists c\in C:\ V(x,c)=1.
+\]
+На положительном входе разные верификаторы могут принимать разные сертификаты. На отрицательном входе каждый из них отвергает все сертификаты.
+
+\term{Пунктирная стрелка \(\familyV\to F\).} Тривиальный верификатор \(V_0\) игнорирует сертификат и возвращает \(F(x)\). Стрелка показывает, как проверка может использовать решение. Шаги уточнения показаны сплошными линиями под каждой функцией.
+
+\subhead{Ключевые понятия}
+\term{Задача} задаёт требования к результату. \term{Функция} фиксирует ответ для каждого допустимого набора аргументов. \term{Дерево алгоритмов} объединяет способы вычисления одной функции. \term{Уточнение} добавляет детали, сохраняя ранее принятые ограничения. \term{Свойство дерева} выражает существование реализации или ограничение, общее для всех реализаций.
+
+\newpage
+\heading{Деревья алгоритмов}
+Математическая функция определяет результат для каждого допустимого входа. Само существование функции ещё не гарантирует существования алгоритма, который её вычисляет.
+
+\subhead{Ветвление и уточнение}
+Каждый шаг от функции к реализации уточняет способ получения результата. Одну функцию можно вычислять разными алгоритмами, а один абстрактный алгоритм можно реализовать разными способами. Там, где возможны разные уточнения, дерево ветвится.
+
+Глубина узла не задаёт универсальный уровень абстракции. Модель вычислений, представление данных и элементарные операции можно фиксировать на разных шагах и в разном порядке.
+
+\subhead{Распространение свойств}
+\term{Вниз по дереву} сохраняются обязательства, принятые выше. Каждое уточнение должно вычислять ту же функцию и соблюдать уже зафиксированные ограничения своей ветви.
+
+\term{Вверх по дереву} передаётся утверждение о существовании. Если реализация работает за линейное время в данной модели вычислений, то каждый её предок допускает такую реализацию в той же модели. Скорость соседних ветвей остаётся неизвестной.
+
+Чтобы установить ограничение для всех реализаций узла, нужно охватить все допустимые продолжения этого узла. Нижняя оценка времени для полного перебора сама по себе не даёт нижней оценки для задачи.
+
+\newpage
+\heading{Классы сложности как свойства деревьев}
+Вернёмся к задаче принятия решения \(T\). Зафиксируем кодировку входов. Обозначим длину входа через \(|x|\). В качестве сертификатов допустим все конечные двоичные строки, включая пустую.
+
+\subhead{P через решение}
+Задача принадлежит \(\mathrm{P}\), если в дереве \(F\) существует детерминированная машина Тьюринга, вычисляющая \(F\) за время, полиномиальное по \(|x|\).
+
+\subhead{NP через верификацию}
+Задача принадлежит \(\mathrm{NP}\), если существуют верификатор \(V\in\familyV\) и полином \(p\), для которых выполнены оба условия.
+\begin{itemize}
+\item В дереве \(V\) есть детерминированный алгоритм проверки со временем работы, полиномиальным по \(|x|+|c|\).
+\item Для каждого положительного входа \(x\) существует принимаемый сертификат длины не более \(p(|x|)\).
+\end{itemize}
+На отрицательном входе верификатор отвергает любой сертификат по определению семейства \(\familyV\).
+
+\subhead{NP через решение}
+Эквивалентное условие для \(\mathrm{NP}\) состоит в том, что в дереве \(F\) существует недетерминированная машина Тьюринга, решающая задачу за полиномиальное время. На всех путях вычисления действует одна полиномиальная граница времени. Ответ «да» получается тогда и только тогда, когда есть хотя бы один принимающий путь.
+
+\term{Два вида ветвления.} Ветви дерева алгоритмов представляют разные способы вычисления функции. Пути недетерминированного вычисления возникают внутри одного алгоритма на конкретном входе.
+
+\subhead{Почему \(\mathrm{P}\subseteq\mathrm{NP}\)}
+Если \(F\) вычисляется детерминированно за полиномиальное время, то верификатор \(V_0(x,c)=F(x)\) может выполнить тот же алгоритм. Для положительного входа достаточно пустого сертификата.
+
+\subhead{Что можно заключить по фрагменту дерева}
+Для доказательства принадлежности классу достаточно предъявить одну подходящую реализацию. Для доказательства непринадлежности нужно исключить все такие реализации. Отсутствие подходящей ветви в исследованном фрагменте дерева этого не доказывает.
+\end{document}
