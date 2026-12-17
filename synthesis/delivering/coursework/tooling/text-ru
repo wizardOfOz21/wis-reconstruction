@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Проверка курсовой через https://text.ru/api-check/manual и https://text.ru/neuro/api."""
 import argparse
+from datetime import datetime
 import getpass
 import json
 import os
@@ -9,12 +10,14 @@ import re
 import subprocess
 import sys
 import time
+from zoneinfo import ZoneInfo
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 BUILD = Path(__file__).resolve().parents[1] / 'build'
 OUT = BUILD / 'text-ru'
+MOSCOW = ZoneInfo('Europe/Moscow')
 INPUT = OUT / 'preview.txt'
 API = 'https://api.text.ru'
 NEURO = '/neurotools/api/v1'
@@ -79,9 +82,41 @@ def request(path, key, data=None):
     return result
 
 
-def report(mode, uid, key):
+def report_path(mode, uid, checked_at, text):
+    name = f'{mode}-{uid}.json'
+    existing = next(OUT.glob('*/' + name), None)
+    if existing:
+        return existing
+    stamp = checked_at.strftime('%Y-%m-%d_%H-%M')
+    folder = OUT / stamp
+    suffix = 1
+    while True:
+        snapshot = folder / 'preview.txt'
+        try:
+            folder.mkdir()
+        except FileExistsError:
+            if text is not None and snapshot.exists() and snapshot.read_text(encoding='utf8') == text:
+                break
+            suffix += 1
+            folder = OUT / f'{stamp}_{suffix}'
+        else:
+            if text is not None:
+                snapshot.write_text(text, encoding='utf8')
+            else:
+                print('Для этого ID нет локальной копии отправленного текста.', file=sys.stderr)
+            break
+    return folder / name
+
+
+def report(mode, uid, key, text=None):
     if not re.fullmatch('[a-zA-Z0-9_-]+', uid):
         raise ValueError('Неверный идентификатор проверки')
+    # Сохраняем отправленный текст до опроса, чтобы --id работал и после таймаута.
+    pending = OUT / f'.{mode}-{uid}.pending'
+    if text is not None:
+        pending.write_text(text, encoding='utf8')
+    elif pending.exists():
+        text = pending.read_text(encoding='utf8')
     for _ in range(24):
         if mode == 'unique':
             data = request('/post', key, {'uid': uid, 'jsonvisible': 'detail'})
@@ -100,8 +135,9 @@ def report(mode, uid, key):
         time.sleep(5)
     else:
         raise ValueError('Проверка ещё идёт. Запросите результат по ID без повторной отправки.')
-    path = OUT / f'{mode}-{uid}.json'
+    path = report_path(mode, uid, datetime.now(MOSCOW), text)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf8')
+    pending.unlink(missing_ok=True)
     print(path)
 
 
@@ -126,6 +162,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     if args.command == 'preview':
         return preview(args.first, args.last)
+    text = None
     if getattr(args, 'send', None):
         text = args.send.read_text(encoding='utf8').strip()
         if not text or (args.command == 'unique' and not 100 <= len(text) <= 150000):
@@ -141,7 +178,7 @@ def main():
         else:
             uid = request(DETECTOR, key, {'text': text})['taskId']
     print(f'Получение результата: {sys.argv[0]} {args.command} --id {uid}', flush=True)
-    report(args.command, str(uid), key)
+    report(args.command, str(uid), key, text)
 
 
 if __name__ == '__main__':

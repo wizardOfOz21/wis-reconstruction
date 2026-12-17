@@ -1,0 +1,31 @@
+% Позиции в списке задают порядок участков вдоль дороги.
+\definecolor{shop}{HTML}{116353}
+\definecolor{vacant}{HTML}{687683}
+\newcommand{\pavilions}[1]{%
+\begin{tikzpicture}[scale=0.8,transform shape]
+  \fill[black!55] (-1.35,-0.37) rectangle (13.35,0);
+  \draw[white, line width=0.8pt,dash pattern=on 12pt off 7pt]
+    (-1.35,-0.185) -- (13.35,-0.185);
+  \foreach \profit/\occupied [count=\place from 0] in {#1}{
+    \begin{scope}[shift={(\place*3,0)}]
+      \ifnum\occupied=1
+        \fill[shop] (-0.98,0.13) rectangle (0.98,1.32);
+        \fill[white] (-0.82,0.37) rectangle (0.22,1.17);
+        \fill[white] (0.41,0.13) rectangle (0.81,1.17);
+        \fill[shop] (0.50,0.60) circle (0.035);
+        \node[shop,font=\bfseries\large] at (-0.3,0.76) {\profit};
+        \foreach \k in {0,...,6}{
+          \ifodd\k\def\stripe{shop!18}\else\def\stripe{shop}\fi
+          \fill[\stripe] (-0.91+0.26*\k,1.83)
+            -- (-0.65+0.26*\k,1.83) -- (-0.8+0.32*\k,1.37)
+            arc (0:-180:0.16) -- cycle;
+        }
+        \draw[shop,thick] (-0.91,1.83) -- (0.91,1.83);
+      \else
+        \draw[vacant,dashed,thick] (-0.98,0.13) rectangle (0.98,1.32);
+        \node[vacant,font=\large] at (0,0.74) {\profit};
+      \fi
+    \end{scope}
+  }
+\end{tikzpicture}%
+}
