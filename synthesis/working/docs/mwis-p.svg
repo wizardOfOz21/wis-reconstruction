@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+<title>MWIS-P</title>
+<rect x="0" y="0" width="1280" height="800" rx="0" fill="#F2F6FA" stroke="none" stroke-width="1.5"/>
+<text x="55" y="61" fill="#145AB1" font-family="Arial, sans-serif" font-size="36" font-weight="700" text-anchor="start">MWIS-P</text>
+<text x="1224" y="57" fill="#49637A" font-family="Arial, sans-serif" font-size="22" font-weight="400" text-anchor="end">Maximum Weight Independent Set on a Path</text>
+<text x="52" y="125" fill="#102D49" font-family="Arial, sans-serif" font-size="41" font-weight="700" text-anchor="start">Независимое множество максимального веса на пути</text>
+<text x="54" y="184" fill="#102D49" font-family="Arial, sans-serif" font-size="29" font-weight="400" text-anchor="start">Дан граф-путь. У каждой вершины есть вес. Выберите вершины так, чтобы</text>
+<text x="54" y="225" fill="#102D49" font-family="Arial, sans-serif" font-size="29" font-weight="400" text-anchor="start">никакие две из них не были соседними, а сумма их весов была максимальной.</text>
+<rect x="52" y="266" width="1176" height="206" rx="21" fill="#FFFFFF" stroke="#D9E4EA" stroke-width="1.5"/>
+<text x="86" y="322" fill="#102D49" font-family="Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start">Исходный путь</text>
+<text x="86" y="367" fill="#49637A" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start">Число в круге —</text>
+<text x="86" y="399" fill="#49637A" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start">вес вершины.</text>
+<rect x="415" y="350" width="728" height="4" rx="2" fill="#8EA8BD" stroke="none" stroke-width="1.5"/>
+<circle cx="415" cy="352" r="40" fill="#FFFFFF" stroke="#7390A9" stroke-width="3"/>
+<text x="415" y="364" fill="#102D49" font-family="Arial, sans-serif" font-size="36" font-weight="700" text-anchor="middle">3</text>
+<text x="415" y="424" fill="#49637A" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">v₁</text>
+<circle cx="597" cy="352" r="40" fill="#FFFFFF" stroke="#7390A9" stroke-width="3"/>
+<text x="597" y="364" fill="#102D49" font-family="Arial, sans-serif" font-size="36" font-weight="700" text-anchor="middle">7</text>
+<text x="597" y="424" fill="#49637A" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">v₂</text>
+<circle cx="779" cy="352" r="40" fill="#FFFFFF" stroke="#7390A9" stroke-width="3"/>
+<text x="779" y="364" fill="#102D49" font-family="Arial, sans-serif" font-size="36" font-weight="700" text-anchor="middle">2</text>
+<text x="779" y="424" fill="#49637A" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">v₃</text>
+<circle cx="961" cy="352" r="40" fill="#FFFFFF" stroke="#7390A9" stroke-width="3"/>
+<text x="961" y="364" fill="#102D49" font-family="Arial, sans-serif" font-size="36" font-weight="700" text-anchor="middle">8</text>
+<text x="961" y="424" fill="#49637A" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">v₄</text>
+<circle cx="1143" cy="352" r="40" fill="#FFFFFF" stroke="#7390A9" stroke-width="3"/>
+<text x="1143" y="364" fill="#102D49" font-family="Arial, sans-serif" font-size="36" font-weight="700" text-anchor="middle">4</text>
+<text x="1143" y="424" fill="#49637A" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">v₅</text>
+<rect x="52" y="498" width="576" height="261" rx="20" fill="#FFFFFF" stroke="#D9E4EA" stroke-width="1.5"/>
+<text x="83" y="543" fill="#145AB1" font-family="Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start">Допустимый выбор</text>
+<rect x="130" y="606" width="420" height="4" rx="2" fill="#8EA8BD" stroke="none" stroke-width="1.5"/>
+<circle cx="130" cy="608" r="26" fill="#145AB1" stroke="#145AB1" stroke-width="3"/>
+<text x="130" y="616" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">3</text>
+<text x="130" y="666" fill="#145AB1" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">v₁</text>
+<circle cx="235" cy="608" r="26" fill="#FFFFFF" stroke="#7390A9" stroke-width="3"/>
+<text x="235" y="616" fill="#102D49" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">7</text>
+<text x="235" y="666" fill="#49637A" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">v₂</text>
+<circle cx="340" cy="608" r="26" fill="#145AB1" stroke="#145AB1" stroke-width="3"/>
+<text x="340" y="616" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">2</text>
+<text x="340" y="666" fill="#145AB1" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">v₃</text>
+<circle cx="445" cy="608" r="26" fill="#FFFFFF" stroke="#7390A9" stroke-width="3"/>
+<text x="445" y="616" fill="#102D49" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">8</text>
+<text x="445" y="666" fill="#49637A" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">v₄</text>
+<circle cx="550" cy="608" r="26" fill="#145AB1" stroke="#145AB1" stroke-width="3"/>
+<text x="550" y="616" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">4</text>
+<text x="550" y="666" fill="#145AB1" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">v₅</text>
+<rect x="71" y="690" width="538" height="54" rx="12" fill="#E4F0FF" stroke="none" stroke-width="1.5"/>
+<text x="340" y="727" fill="#145AB1" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="middle">3 + 2 + 4 = 9</text>
+<rect x="652" y="498" width="576" height="261" rx="20" fill="#FFFFFF" stroke="#D9E4EA" stroke-width="1.5"/>
+<text x="683" y="543" fill="#007969" font-family="Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start">Оптимальный выбор</text>
+<rect x="730" y="606" width="420" height="4" rx="2" fill="#8EA8BD" stroke="none" stroke-width="1.5"/>
+<circle cx="730" cy="608" r="26" fill="#FFFFFF" stroke="#7390A9" stroke-width="3"/>
+<text x="730" y="616" fill="#102D49" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">3</text>
+<text x="730" y="666" fill="#49637A" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">v₁</text>
+<circle cx="835" cy="608" r="26" fill="#007969" stroke="#007969" stroke-width="3"/>
+<text x="835" y="616" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">7</text>
+<text x="835" y="666" fill="#007969" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">v₂</text>
+<circle cx="940" cy="608" r="26" fill="#FFFFFF" stroke="#7390A9" stroke-width="3"/>
+<text x="940" y="616" fill="#102D49" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">2</text>
+<text x="940" y="666" fill="#49637A" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">v₃</text>
+<circle cx="1045" cy="608" r="26" fill="#007969" stroke="#007969" stroke-width="3"/>
+<text x="1045" y="616" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">8</text>
+<text x="1045" y="666" fill="#007969" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">v₄</text>
+<circle cx="1150" cy="608" r="26" fill="#FFFFFF" stroke="#7390A9" stroke-width="3"/>
+<text x="1150" y="616" fill="#102D49" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">4</text>
+<text x="1150" y="666" fill="#49637A" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">v₅</text>
+<rect x="671" y="690" width="538" height="54" rx="12" fill="#D9F5EB" stroke="none" stroke-width="1.5"/>
+<text x="940" y="727" fill="#007969" font-family="Arial, sans-serif" font-size="29" font-weight="700" text-anchor="middle">7 + 8 = 15</text>
+</svg>
