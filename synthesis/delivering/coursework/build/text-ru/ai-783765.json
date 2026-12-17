@@ -1,0 +1,12 @@
+{
+  "neurosymbols": 187,
+  "result": {
+    "percent": 4.7,
+    "phrases": [
+      "Результаты вычислительных экспериментов"
+    ]
+  },
+  "taskId": "783765",
+  "status": "READY",
+  "serviceName": "detector"
+}
