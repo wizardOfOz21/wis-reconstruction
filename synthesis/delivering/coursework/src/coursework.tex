@@ -3,7 +3,7 @@
 \setmainfont{Times New Roman}
 \usepackage[russian]{babel}
 \usepackage[left=30mm,right=20mm,top=20mm,bottom=23mm]{geometry}
-\usepackage{titlesec,amsmath}
+\usepackage{titlesec,amsmath,verbatim}
 \usepackage[unicode,hidelinks,linktoc=all]{hyperref}
 \pdfstringdefDisableCommands{\def\newline{ }}
 \titleformat{\section}[block]{\centering\bfseries\fontsize{15}{18}\selectfont}{\thesection.}{0.5em}{}
@@ -11,11 +11,6 @@
 \setlength{\parindent}{1.25cm}
 \setlength{\emergencystretch}{2em}
 \newcommand{\partheading}[1]{\phantomsection\section*{#1}\addcontentsline{toc}{section}{#1}}
-% Временные разрывы для макета. Перед окончательной вёрсткой выключить.
-\newif\iflayoutdraft
-\layoutdrafttrue
-\newcommand{\draftbreak}{\iflayoutdraft\clearpage\fi}
-\newcommand{\reservedpage}{\iflayoutdraft\clearpage\null\clearpage\fi}
 \input{details}
 \begin{document}
 \input{front}
