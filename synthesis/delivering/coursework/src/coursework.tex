@@ -4,13 +4,18 @@
 \usepackage[russian]{babel}
 \usepackage[left=30mm,right=20mm,top=20mm,bottom=23mm]{geometry}
 \usepackage{titlesec,amsmath}
+\usepackage[unicode,hidelinks,linktoc=all]{hyperref}
+\pdfstringdefDisableCommands{\def\newline{ }}
 \titleformat{\section}[block]{\centering\bfseries\fontsize{15}{18}\selectfont}{\thesection.}{0.5em}{}
 \titleformat{\subsection}[block]{\centering\bfseries\fontsize{14}{17}\selectfont}{\thesubsection.}{0.5em}{}
 \setlength{\parindent}{1.25cm}
 \setlength{\emergencystretch}{2em}
-\newcommand{\partheading}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
-% Удалять подсказки по мере написания разделов.
-\newcommand{\draftnote}[1]{\par\noindent\textit{[#1]}\par}
+\newcommand{\partheading}[1]{\phantomsection\section*{#1}\addcontentsline{toc}{section}{#1}}
+% Временные разрывы для макета. Перед окончательной вёрсткой выключить.
+\newif\iflayoutdraft
+\layoutdrafttrue
+\newcommand{\draftbreak}{\iflayoutdraft\clearpage\fi}
+\newcommand{\reservedpage}{\iflayoutdraft\clearpage\null\clearpage\fi}
 \input{details}
 \begin{document}
 \input{front}
@@ -19,7 +24,6 @@
 \clearpage
 \input{sections/introduction}
 \input{sections/problem}
-\input{sections/theory}
 \input{sections/algorithm}
 \input{sections/correctness}
 \input{sections/complexity}
