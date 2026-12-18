@@ -5,3 +5,4 @@ SRC-008 ○: Бабичев С. Л. Лекции по алгоритмам и с
 SRC-009 ○: Грокаем алгоритмы. А. Бхаргава. СПб. — Питер, 2022 – адрес не указан
 SRC-010 ○: Д. В. Мусатов. Сложность вычислений. МФТИ, 2016 – http://ru.discrete-mathematics.org/fall2016/3/complexity/compl-book.pdf
 SRC-011 ○: Алгоритмы: разработка и применение. Джон Клейнберг, Ева Тардос. СПб. — Питер, 2018. ISBN 978-5-496-01545-5
+SRC-019 ●: Морин П. Open Data Structures: An Introduction. Athabasca University Press, 2013 – https://www.aupress.ca/app/uploads/120226_99Z_Morin_2013-Open_Data_Structures.pdf | Тип: Удалённый источник | Последнее чтение: 2026-12-18 14:13:10 | Границы чтения: модель Word RAM, разд. 1.4, с. 18–19
