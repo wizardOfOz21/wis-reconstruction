@@ -52,7 +52,10 @@ def prepare():
     text = re.sub(r"\\renewcommand\{\\refname\}.*?\\begin\{thebibliography\}\{\d+\}",
                   r"\\partheading{Список литературы}", text, flags=re.S)
     text = re.sub(r"\\bibitem\{([^}]+)\}\s*", lambda m: f"\n\n{numbers[m[1]]}. ", text)
-    text = re.sub(r"\\cite\{([^}]+)\}", lambda m: f"[{numbers[m[1]]}]", text)
+    def citation(m):
+        note = f", {m[1]}" if m[1] else ""
+        return f"[{numbers[m[2]]}{note}]"
+    text = re.sub(r"\\cite(?:\[([^\]]*)\])?\{([^}]+)\}", citation, text)
     text = text.replace(r"\end{thebibliography}", "")
     text = text.replace(r"\protect\newline", "").replace(r"\clearpage", "\n\nPAGEBREAKHERE\n\n")
     text = text.replace(r"\partheading", r"\section*")
@@ -62,6 +65,8 @@ def prepare():
         text = text.replace("\\"+cmd, "\n")
     text = text.replace(r"\par", "\n\n").replace(r"r@{\quad}p{13cm}", "rl")
     text = text.replace(r"\\[4pt]", r"\\")
+    # Preserve nesting in pseudocode across Pandoc line breaks.
+    text = re.sub(r"\\hspace\*\{(\d+)em\}", lambda m: "~" * (4 * int(m[1])), text)
     counts = [0,0]
     def heading(m):
         level = int(bool(m[1]))
