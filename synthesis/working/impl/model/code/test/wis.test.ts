@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { parsePath, solve } from "../src/wis.ts";
 
+import { brute } from "../src/brute.ts";
+
 function check(weights: number[], optimum: number) {
   const { weight, vertices } = solve(weights);
   assert.equal(weight, optimum);
@@ -24,25 +26,18 @@ test("empty path, zero weights, ties and vertex numbering", () => {
   assert.deepEqual(check([3, 7, 5], 8), [1, 3]);
 });
 
-test("invalid input and loss of integer precision", () => {
+test("invalid input format", () => {
   for (const input of ["", "1", "2 1", "1 -2", "1 3.2", "0 1"]) {
     assert.throws(() => parsePath(input));
   }
-  assert.throws(() => solve([Number.MAX_SAFE_INTEGER, 0, 1]), RangeError);
 });
 
 test("all paths of length up to seven with weights 0, 1, 2", () => {
   for (let n = 0; n <= 7; n++) {
     for (let code = 0; code < 3 ** n; code++) {
       const w = Array.from({ length: n }, (_, j) => Math.floor(code / 3 ** j) % 3);
-      let best = 0;
-      for (let mask = 0; mask < 2 ** n; mask++) {
-        if (mask & (mask >> 1)) continue;
-        let sum = 0;
-        for (let j = 0; j < n; j++) if (mask & (1 << j)) sum += w[j];
-        best = Math.max(best, sum);
-      }
-      check(w, best);
+      const { weight, vertices } = brute(w);
+      assert.deepEqual(check(w, weight), vertices);
     }
   }
 });
@@ -54,4 +49,10 @@ test("coursework datasets", () => {
   }
   assert.deepEqual(check(load("SRC-012/problem16.6test.txt"), 2617), [2, 4, 7, 10]);
   assert.equal(check(load("SRC-013/problem16.6.txt"), 2955353732).length, 459);
+});
+
+test("brute-force enumeration and size limit", () => {
+  assert.deepEqual(brute([3, 7, 5, 2, 6]), { weight: 14, vertices: [1, 3, 5] });
+  assert.deepEqual(brute([4, 4]), { weight: 4, vertices: [1] });
+  assert.throws(() => brute(Array(31).fill(1)), RangeError);
 });

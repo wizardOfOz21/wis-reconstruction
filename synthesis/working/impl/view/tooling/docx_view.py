@@ -214,7 +214,7 @@ def format_body(doc, pdf):
             for run in p.runs:
                 run.font.name = "Courier New"
                 run.font.size = Pt(9)
-            fmt.line_spacing = Pt(11)
+            fmt.line_spacing = Pt(10.4)
             continue
         if p.text=="FIGUREHERE":
             insert_image(p,*next(images))
@@ -259,7 +259,7 @@ def format_body(doc, pdf):
             fmt.first_line_indent=Cm(1.25)
             continue
         p.alignment=1
-    widths={5:[1.3,2,5.1,5.1,2.5],4:[4,4,4,4],2:[2.5,13.5]}
+    widths={5:[2.6,3.4,2.9,3.7,3.4],4:[4,4,4,4],2:[2.5,13.5]}
     for t in doc.tables:
         t.autofit=False
         for col,w in zip(t.columns,widths[len(t.columns)]):

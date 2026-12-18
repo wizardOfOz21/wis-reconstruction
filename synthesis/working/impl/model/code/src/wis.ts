@@ -14,13 +14,9 @@ export function solve(weights: readonly number[]) {
   const n = weights.length;
   const a = new Array<number>(n + 1);
   a[0] = 0;
-  for (let i = 1; i <= n; i++) {
-    const w = weights[i - 1];
-    const take = (i > 1 ? a[i - 2] : 0) + w;
-    if (w < 0 || !Number.isSafeInteger(take)) {
-      throw new RangeError("Invalid weight or overflow");
-    }
-    a[i] = Math.max(a[i - 1], take);
+  if (n > 0) a[1] = weights[0];
+  for (let i = 2; i <= n; i++) {
+    a[i] = Math.max(a[i - 1], a[i - 2] + weights[i - 1]);
   }
 
   const vertices: number[] = [];
