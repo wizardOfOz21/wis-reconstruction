@@ -233,7 +233,8 @@ def format_body(doc, pdf):
             p.alignment = 1
             continue
         elif p.text.startswith("Рисунок ") and "Задачи о взвешенном" in p.text:
-            p.alignment = 0
+            fmt.right_indent = sec.left_margin - sec.right_margin
+            p.alignment = 1
             continue
         elif p.text=="WIDESCHEME":
             page, = [page for page in pdf if page.search_for("произвольный выбор")]
@@ -272,7 +273,7 @@ def format_body(doc, pdf):
                     p.paragraph_format.space_before=Pt(2)
                     p.paragraph_format.space_after=Pt(2)
                     for r in p.runs:
-                        r.font.size=Pt(11)
+                        r.font.size=Pt(12)
                         r.bold=i==0
 
 
