@@ -15,18 +15,15 @@
 \newcommand{\figurecaption}[1]{\refstepcounter{figure}\textbf{Рисунок~\thefigure.} #1\par}
 \newcommand{\partheading}[1]{\phantomsection\section*{#1}\addcontentsline{toc}{section}{#1}}
 \input{details}
+\input{layout}
 \begin{document}
+\ifdefined\fullcoursework
 \input{front}
 \renewcommand{\contentsname}{Оглавление}
 \tableofcontents
 \clearpage
-\input{sections/introduction}
-\input{sections/problem}
-\input{sections/algorithm}
-\input{sections/correctness}
-\input{sections/complexity}
-\input{sections/results}
-\input{sections/conclusion}
-\input{sections/references}
-\input{sections/appendix}
+\input{full}
+\else
+\input{content}
+\fi
 \end{document}

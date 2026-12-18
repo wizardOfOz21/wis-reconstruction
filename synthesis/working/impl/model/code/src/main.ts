@@ -17,7 +17,7 @@ function benchmark(weights: number[]): number[] {
 const args = process.argv.slice(2);
 const measure = args[0] === "--benchmark";
 if (measure) args.shift();
-const cache = "../../../../sources/_cache/";
+const cache = "../../../../../../sources/_cache/";
 const files = args.length ? args : [
   new URL(cache + "SRC-012/problem16.6test.txt", import.meta.url),
   new URL(cache + "SRC-013/problem16.6.txt", import.meta.url)

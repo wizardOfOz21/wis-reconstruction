@@ -49,7 +49,7 @@ test("all paths of length up to seven with weights 0, 1, 2", () => {
 
 test("coursework datasets", () => {
   function load(file: string) {
-    const path = new URL("../../../../sources/_cache/" + file, import.meta.url);
+    const path = new URL("../../../../../../sources/_cache/" + file, import.meta.url);
     return parsePath(readFileSync(path, "utf8"));
   }
   assert.deepEqual(check(load("SRC-012/problem16.6test.txt"), 2617), [2, 4, 7, 10]);

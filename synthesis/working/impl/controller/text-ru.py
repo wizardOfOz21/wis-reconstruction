@@ -15,8 +15,9 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-BUILD = Path(__file__).resolve().parents[1] / 'build'
-OUT = BUILD / 'text-ru'
+ROOT = Path(__file__).resolve().parents[1]
+BUILD = ROOT / 'view' / 'build'
+OUT = ROOT / 'model' / 'checks'
 MOSCOW = ZoneInfo('Europe/Moscow')
 INPUT = OUT / 'preview.txt'
 API = 'https://api.text.ru'
