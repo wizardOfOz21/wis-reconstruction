@@ -17,13 +17,9 @@
 \input{details}
 \input{layout}
 \begin{document}
-\ifdefined\fullcoursework
 \input{front}
 \renewcommand{\contentsname}{Оглавление}
 \tableofcontents
 \clearpage
 \input{full}
-\else
-\input{content}
-\fi
 \end{document}
