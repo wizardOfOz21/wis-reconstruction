@@ -26,15 +26,15 @@ const files = args.length ? args : [
 for (const file of files) {
   const weights = parsePath(readFileSync(file, "utf8"));
   const { weight, vertices } = solve(weights);
-  const n = weights.length;
-  const count = vertices.length;
   if (measure) {
     const times = benchmark(weights);
     const sorted = [...times].sort((a, b) => a - b);
     console.log(JSON.stringify({
-      n, count, weight, timesUs: times, medianUs: sorted[5]
+      n: weights.length, count: vertices.length, weight,
+      timesUs: times, medianUs: sorted[5]
     }));
   } else {
-    console.log(JSON.stringify({ n, count, weight, vertices }));
+    console.log(weight);
+    console.log(vertices.join(","));
   }
 }

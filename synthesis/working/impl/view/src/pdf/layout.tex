@@ -24,9 +24,17 @@
 \end{minipage}\hfill
 \begin{minipage}[t]{0.76\linewidth}
 \centering\textbf{Результат}\par\smallskip
-\small\texttt{#2}
-\par\medskip
-\normalsize
-\(#3\)
+\ttfamily #2\par #3
 \end{minipage}
 \end{center}}
+
+\newcommand{\problemstree}{%
+\par\medskip\noindent\makebox[\linewidth][c]{\hspace*{-10mm}%
+\begin{tikzpicture}[x=1cm,y=0.62cm,every node/.style={anchor=west,inner sep=0pt,font=\small},
+  branch/.style={draw=blue!45!black,semithick,rounded corners=2pt}]
+  \node at (0,0) {\textbf{WIS} — задача принятия решения, NP-полная};
+  \draw[branch] (.16,-.38) |- (.78,-1);
+  \node at (.9,-1) {\textbf{MWIS} — задача оптимизации, NP-трудная};
+  \draw[branch] (1.06,-1.38) |- (1.68,-2);
+  \node at (1.8,-2) {\textbf{MWIS-P} — ограничение MWIS на графы-пути};
+\end{tikzpicture}}\par\smallskip\noindent}

@@ -31,17 +31,29 @@ def prepare():
     figures = iter(range(1, 100))
     text = re.sub(r"\\figurecaption\{(.+)\}",
                   lambda m: f"\n\nРисунок {next(figures)}. {m[1]}\n\n", text)
-    text = re.sub(r"\\wideformula\{.*?\}\s*\n\n", "WIDESCHEME\n\n", text, flags=re.S)
+    labels = {}
+    def equation(m):
+        number = len(labels) + 1
+        labels[m[1]] = number
+        if m[1] == "eq:optimization":
+            return "\n\nWIDESCHEME\n\n"
+        return r"\[" + m[2] + rf"\qquad ({number})\]"
+    text = re.sub(r"\\begin\{equation\}\s*\\label\{([^}]+)\}(.*?)\\end\{equation\}",
+                  equation, text, flags=re.S)
+    text = re.sub(r"\\eqref\{([^}]+)\}", lambda m: f"({labels[m[1]]})", text)
     def example(m):
-        result = m[2].replace("\\", "")
-        return ("\n\nВходной файл\n\n"+m[1].replace(",", ", ")+"\n\nРезультат\n\n"
-                +r"\verb|"+result+"|\n\n\\["+m[3]+"\\]\n")
+        linebreak = "\\\\\n"
+        return ("\n\nВходной файл\n\n"+m[1].replace(",", linebreak)+"\n\nРезультат\n\n"
+                +m[2]+linebreak+m[3]+"\n\n")
     text = re.sub(r"\\ioexample\{([^}]+)\}\{(.+)\}\{(.+)\}", example, text)
-    text = re.sub(r"\\renewcommand\{\\refname\}.*?\\bibitem\{roughgarden\}",
-                  r"\\partheading{Список литературы}\n\n1. ", text, flags=re.S)
-    text = text.replace(r"\end{thebibliography}", "").replace(r"\cite{roughgarden}", "[1]")
-    text = text.replace(r"\eqref{eq:wis}", "(1)").replace(r"\label{eq:wis}", "")
-    text = text.replace(r"\end{equation}", r"\qquad (1)\end{equation}")
+    text = text.replace(r"\problemstree", "\n\nTREEHERE\n\n")
+    keys = re.findall(r"\\bibitem\{([^}]+)\}", text)
+    numbers = {key: i for i, key in enumerate(keys, 1)}
+    text = re.sub(r"\\renewcommand\{\\refname\}.*?\\begin\{thebibliography\}\{\d+\}",
+                  r"\\partheading{Список литературы}", text, flags=re.S)
+    text = re.sub(r"\\bibitem\{([^}]+)\}\s*", lambda m: f"\n\n{numbers[m[1]]}. ", text)
+    text = re.sub(r"\\cite\{([^}]+)\}", lambda m: f"[{numbers[m[1]]}]", text)
+    text = text.replace(r"\end{thebibliography}", "")
     text = text.replace(r"\protect\newline", "").replace(r"\clearpage", "\n\nPAGEBREAKHERE\n\n")
     text = text.replace(r"\partheading", r"\section*")
     text = re.sub(r"\\verbatiminput\{([^}]+)\}", lambda m: "\n\n\\begin{verbatim}\n"
@@ -68,6 +80,8 @@ def artwork(pdf):
             continue
         shapes = page.cluster_drawings()
         for block in captions:
+            if "Задачи о взвешенном независимом множестве" in block[4]:
+                continue
             box = max((b for b in shapes if b.width>100 and 0 < block[1]-b.y1 < 50),
                       key=lambda b:b.y1)
             figures.append((page, box + (-5,-3,5,block[1]-box.y1-2)))
@@ -152,6 +166,11 @@ def front(doc, pdf):
     p._p.append(field)
 
 def format_body(doc, pdf):
+    # SuperDoc drops m:oMathPara on save. Keep equations in centered Word paragraphs.
+    for block in doc.element.xpath("//w:p/m:oMathPara"):
+        for equation in block.findall(qn("m:oMath")):
+            block.addprevious(equation)
+        block.getparent().remove(block)
     for t in doc.element.xpath("//m:t"):
         if t.text == "\\":
             t.text = "∖"
@@ -194,10 +213,27 @@ def format_body(doc, pdf):
             continue
         if p.text=="FIGUREHERE":
             insert_image(p,*next(images))
+        elif p.text=="TREEHERE":
+            title = "WIS — задача принятия решения"
+            caption = "Задачи о взвешенном независимом множестве"
+            page, = [page for page in pdf if page.search_for(caption)]
+            root = page.search_for(title)[-1]
+            bottom = page.search_for(caption)[-1].y0
+            box = pymupdf.Rect(root)
+            for x0, y0, x1, y1, *_ in page.get_text("words"):
+                if root.y0 <= (y0 + y1) / 2 < bottom:
+                    box |= pymupdf.Rect(x0, y0, x1, y1)
+            insert_image(p, page, box + (-2, -1, 2, 2))
+            fmt.right_indent = sec.left_margin - sec.right_margin
+            p.alignment = 1
+            continue
+        elif p.text.startswith("Рисунок ") and "Задачи о взвешенном" in p.text:
+            p.alignment = 0
+            continue
         elif p.text=="WIDESCHEME":
             page, = [page for page in pdf if page.search_for("произвольный выбор")]
             label = page.search_for("произвольный выбор")[-1]
-            insert_image(p,page,pymupdf.Rect(84,label.y0-3,540,label.y0+27))
+            insert_image(p,page,pymupdf.Rect(84,label.y0-3,540,label.y0+32))
         elif re.match(r"(Рисунок|Таблица) \d+\.",p.text):
             for r in p.runs:
                 r.font.size=Pt(11)
@@ -211,7 +247,7 @@ def format_body(doc, pdf):
             for run in p.runs:
                 run.bold=True
             fmt.keep_with_next=True
-        elif not p.text or p.text.startswith(("5, 3,", '{"n"')):
+        elif not p.text or re.fullmatch(r"\d+(?:\n[\d,]*)+", p.text):
             fmt.space_before=fmt.space_after=Pt(3)
         else:
             p.alignment=3

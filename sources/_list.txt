@@ -4,5 +4,8 @@ SRC-003 ●: Шаблон титульного листа и задания на
 SRC-004 ●: Задачи для курсовой работы (данные и пояснения) – local/SRC-004/Задачи для курсовой работы (данные и пояснения)_1.pdf | Тип: Локальный источник | Последнее чтение: 2026-12-15 21:21:30 | Границы чтения: фрагмент о WIS_RECONSTRUCTION, с. 9–10
 SRC-012 ●: Тестовый пример для WIS_RECONSTRUCTION (10 вершин) – https://www.algorithmsilluminated.org/datasets/problem16.6test.txt | Тип: Удалённый источник | Последнее чтение: 2026-12-15 21:41:47 | Последнее изменение: 2019-05-06 22:32:21
 SRC-013 ●: Набор данных для WIS_RECONSTRUCTION (1000 вершин) – https://www.algorithmsilluminated.org/datasets/problem16.6.txt | Тип: Удалённый источник | Последнее чтение: 2026-12-15 21:41:47 | Последнее изменение: 2019-05-06 22:32:21
+SRC-014 ●: Mount D. NP-Completeness: 3SAT and Independent Set. CMSC 451, Lecture 17 – https://www.cs.umd.edu/class/spring2025/cmsc451-0101/Lects/lect17-np-3sat-is.pdf | Тип: Удалённый источник | Последнее чтение: 2026-12-18 11:01:05 | Границы чтения: определения и доказательство NP-полноты IS, с. 1, 3–6
+SRC-015 ●: Kluiving B. Computationally Efficient Representation Languages for Fairly Dividing Indivisible Goods – https://eprints.illc.uva.nl/id/eprint/1763/1/MoL-2020-10.text.pdf | Тип: Удалённый источник | Последнее чтение: 2026-12-18 11:01:05 | Границы чтения: постановка и сложность WIS, с. 40, 43
+SRC-016 ●: Chugg B. The Graph-Simplex Correspondence and its Algorithmic Foundations – https://benchugg.com/assets/files/ox_thesis.pdf | Тип: Удалённый источник | Последнее чтение: 2026-12-18 11:01:05 | Границы чтения: сложность MWIS, с. 74–75 (с. 86–87 в PDF)
 
 [Книги](books.txt)
